@@ -13,9 +13,16 @@ import go1.tasks  # noqa: F401
 def test_task_registrations():
     """The project tasks must expose valid environment and agent entry points."""
     expected = {
-        "Go1-Balance-Cartpole": {
+        "NboWan-Locomotion-Unitree-Go1": {
             "entry_point": "isaaclab.envs:ManagerBasedRLEnv",
-            "env_cfg_entry_point": "go1.tasks.balance.config.cartpole.env_cfg:BalanceEnvCfg",
+            "env_cfg_entry_point": "go1.tasks.locomotion.velocity_env_cfg:RobotEnvCfg",
+            "rsl_rl_cfg_entry_point": "go1.tasks.locomotion.agents.rsl_rl_ppo_cfg:BasePPORunnerCfg",
+            "default_agent": "rsl_rl",
+        },
+        "NboWan-Locomotion-Unitree-Go1-Play": {
+            "entry_point": "isaaclab.envs:ManagerBasedRLEnv",
+            "env_cfg_entry_point": "go1.tasks.locomotion.velocity_env_cfg:RobotPlayEnvCfg",
+            "rsl_rl_cfg_entry_point": "go1.tasks.locomotion.agents.rsl_rl_ppo_cfg:BasePPORunnerCfg",
             "default_agent": "rsl_rl",
         },
     }
@@ -24,5 +31,6 @@ def test_task_registrations():
         spec = gym.spec(task_id)
         assert spec.entry_point == expected_values["entry_point"]
         assert spec.kwargs["env_cfg_entry_point"] == expected_values["env_cfg_entry_point"]
+        assert spec.kwargs["rsl_rl_cfg_entry_point"] == expected_values["rsl_rl_cfg_entry_point"]
         if "default_agent" in expected_values:
             assert spec.kwargs["default_agent"] == expected_values["default_agent"]

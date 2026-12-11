@@ -3,7 +3,8 @@
 An installable downstream Isaac Lab task package with a standard uv `src` layout.
 
 The registered tasks are:
-- `Go1-Balance-Cartpole`
+- `NboWan-Locomotion-Unitree-Go1`
+- `NboWan-Locomotion-Unitree-Go1-Play`
 
 
 ## Installation
